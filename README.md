@@ -2,11 +2,11 @@
 
 给出套件名、商品编号或说明书链接，使用 `$model-kit-lab` 制作中文交互式三维拆解页。创建模型或修正外观、材质、机构时，技能要求 AI 主动联网查找同版说明书与素组实拍，打开原图核实，再按证据调整模型。
 
-[下载技能包](./model-kit-lab.zip?raw=true) · [查看技能说明](./skills/model-kit-lab/SKILL.md) · [阅读光之结晶体案例](./skills/model-kit-lab/references/case-4491.md)
+[下载技能包](https://github.com/gouf370/model-kit-lab/releases/latest/download/model-kit-lab.zip) · [查看技能说明](./skills/model-kit-lab/SKILL.md) · [阅读光之结晶体案例](./skills/model-kit-lab/references/case-4491.md)
 
 ## 使用方法
 
-1. 下载仓库根目录的 [model-kit-lab.zip](./model-kit-lab.zip)。如果进入文件预览页，选择 **Download raw file**。
+1. 从 [Releases](https://github.com/gouf370/model-kit-lab/releases/latest) 下载 [model-kit-lab.zip](https://github.com/gouf370/model-kit-lab/releases/latest/download/model-kit-lab.zip)。如需手动解压，也可下载内容相同的 [model-kit-lab.tar.gz](https://github.com/gouf370/model-kit-lab/releases/latest/download/model-kit-lab.tar.gz)。
 2. 在支持导入技能的客户端中，选择从电脑上传技能，直接选择这个 ZIP。GitHub 的 **Code → Download ZIP** 会打包整个仓库，不能直接作为技能包导入。
 3. 在有联网检索与代码执行能力的对话里调用 `$model-kit-lab`。需要更新已有页面时，一并提供可访问的项目或源码。
 
