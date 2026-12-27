@@ -1,9 +1,9 @@
 // Exercise only. Replace this geometry, codes, motion and sample flag for each real product.
-import {warning} from './markings.js';
+import {projectArt} from './markings.js';
 export const sample = true;
 
 export function build(api){
-  const {module:group,piece,box,cyl,loft,pipe,facet,ink,palette:c}=api;
+  const {module:group,piece,box,cyl,loft,pipe,facet,ink,panel,T,palette:c}=api;
   const pod=group({key:'pod',name:'勘探舱',en:'BODY',pos:[0,3,0],dir:[0,0,0],step:'示例 1'});
   let p=piece(pod,'中央内架','D-01',[0,-3.3,0],{inside:true});
   loft(p,c.graphite,0,0,0,[[-2.5,4,3],[-1.7,5,3.6],[1.5,5,3.6],[2.45,4,3]]);
@@ -15,12 +15,34 @@ export function build(api){
     cyl(p,c.gold,sign*3.18,0,0,.76,.1,'x');
     cyl(p,c.ink,sign*3.25,0,0,.61,.08,'x');
   }
-  p=piece(pod,'前舱盖','D-03',[0,0,3]);
+  p=piece(pod,'前舱盖','D-03',[0,0,3],{markings:[
+    {number:'01',kind:'转印贴',text:'01'},{number:'02',kind:'示例加贴',layer:2}
+  ]});
   loft(p,c.white,0,0,1.86,[[-1.9,3.3,.45],[-1.36,4.1,.74],[1.43,4.1,.74],[1.91,3.55,.44]]);
-  box(p,c.ink,0,.46,2.26,3.5,1.45,.18);
-  box(p,c.mint,0,.46,2.37,3.14,1.1,.09);
-  box(ink(p,1),c.red,0,-.73,2.24,2.4,.13,.028);
-  warning(p,[0,-1.05,2.241],1.75,c.gunmetal,2);
+  const rim=new T.Shape().moveTo(-1.72,-.7).lineTo(1.72,-.7).lineTo(1.72,.7).lineTo(-1.72,.7).closePath();
+  rim.holes.push(new T.Path().moveTo(-1.58,-.56).lineTo(-1.58,.56).lineTo(1.58,.56).lineTo(1.58,-.56).closePath());
+  panel(p,c.ink,0,.46,2.36,rim,.26,{bevel:.025});
+  box(p,c.mint,0,.46,2.32,3.14,1.1,.09);
+  // The top of this extruded cross section is a ridge facing +Z after rotation.
+  const profile=new T.Shape().moveTo(-1.8,0).lineTo(1.8,0).lineTo(1.8,.07)
+    .lineTo(0,.4).lineTo(-1.8,.07).closePath();
+  const plate=panel(p,c.white,0,-.82,2.23,profile,1.01,{bevel:.025});
+  plate.rotation.x=Math.PI/2;
+  // Fictional exercise artwork. Keep the counter of 0 open and the foot of 1 distinct.
+  const zero=new T.Shape().absellipse(.25,.5,.215,.46,0,2*Math.PI,false);
+  zero.holes.push(new T.Path().absellipse(.25,.5,.101,.355,0,2*Math.PI,true));
+  const one=new T.Shape().moveTo(.55,.82).lineTo(.77,.96).lineTo(.84,.96).lineTo(.84,.14)
+    .lineTo(.96,.14).lineTo(.96,.04).lineTo(.57,.04).lineTo(.57,.14).lineTo(.72,.14)
+    .lineTo(.72,.76).lineTo(.55,.69).closePath();
+  const paint={center:[0,-.72,2.53],size:[.89,.52,.31],color:c.red};
+  projectArt(p,plate,[zero,one],paint);
+  const stripe=new T.Shape().moveTo(0,1).lineTo(1,1).lineTo(.94,0).lineTo(.06,0).closePath();
+  projectArt(p,plate,stripe,{...paint,center:[0,-1.12,2.53],size:[1.22,.061,.31]});
+  for(const x of [-.76,.76]){
+    const chevron=new T.Shape().moveTo(0,1).lineTo(.5,.47).lineTo(1,1).lineTo(1,.53)
+      .lineTo(.5,0).lineTo(0,.53).closePath();
+    projectArt(p,plate,chevron,{center:[x,-.74,2.48],size:[.24,.15,.14],color:c.gunmetal,layer:2});
+  }
 
   const cap=group({key:'sensor',name:'光学组件',en:'OPTICS',pos:[0,5.48,0],dir:[0,3.5,0],
     action:['收起','张开'],variants:{closed:'整流罩',open:'两片式'},defaultVariant:'open',step:'示例 2'});

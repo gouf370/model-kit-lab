@@ -41,6 +41,20 @@ export function poly(p,color,x,y,z,points,depth){
   const geometry=new T.ExtrudeGeometry(path,{depth,bevelEnabled:false}).translate(0,0,-depth/2);
   return put(p,geometry,color,x,y,z);
 }
+// XY profile and cutouts define the end faces. The bevel expands the outside
+// and narrows openings at the middle. The requested depth includes both bevels.
+export function panel(p,color,x,y,z,shape,depth,{bevel=0,curveSegments=16}={}){
+  if(shape?.type!=='Shape'||!Number.isFinite(depth)||!Number.isFinite(bevel)||bevel<0||
+     depth<=2*bevel||!Number.isInteger(curveSegments)||curveSegments<1)
+    throw Error('开孔面板需要闭合轮廓、正厚度和小于半厚的倒角');
+  const slab=depth-2*bevel;
+  const geometry=new T.ExtrudeGeometry(shape,{
+    depth:slab,curveSegments,bevelEnabled:bevel>0,bevelSegments:1,
+    bevelThickness:bevel,bevelSize:bevel
+  });
+  geometry.translate(0,0,-slab/2);
+  return put(p,geometry,color,x,y,z);
+}
 export function loft(p,color,x,y,z,rows){
   if(rows.length<2)throw Error('loft 需要至少两个截面');
   const rings=rows.map(([yy,w,d,dz=0,dx=0,ch=.14])=>{

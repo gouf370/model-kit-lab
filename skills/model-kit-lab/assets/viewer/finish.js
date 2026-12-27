@@ -21,7 +21,7 @@ export function finish(color, decal=false){
 export function style(mesh,state,piece){
   const m=mesh.material,base=m.userData.base;
   if(m.wireframe!==state.wire){m.wireframe=state.wire;m.needsUpdate=true}
-  if(m.emissive)m.emissive.set(state.selected===piece.userData.key?0x125543:base.emission);
-  if(m.isMeshStandardMaterial)m.metalness=Math.min(1,base.metalness*state.metal);
+  if(m.emissive)m.emissive.set(!mesh.userData.layer&&state.selected===piece.userData.key?0x125543:base.emission);
+  if(m.isMeshStandardMaterial)m.metalness=mesh.userData.layer?base.metalness:Math.min(1,base.metalness*state.metal);
   if(m.transparent && piece.userData.effect)m.opacity=Math.min(1,Math.max(.06,base.opacity*(1.5-state.clarity)));
 }

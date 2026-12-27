@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test markings.test.js && npm run verify",
+    "proof": "node proof.mjs",
     "verify": "node verify.js",
     "build": "npm run verify && node build.mjs",
-    "check": "node verify.js --release && node build.mjs",
+    "check": "node --test markings.test.js && node verify.js --release && node build.mjs",
     "offline": "npm run build && node build.mjs --offline"
   },
   "dependencies": {

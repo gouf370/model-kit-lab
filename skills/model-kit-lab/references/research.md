@@ -17,6 +17,9 @@
 | 分件及安装 | 品番＋取扱説明書、ランナー、パーツリスト、シール、instructions、sprues | 禁用件、左右、倍数、装配箭头、贴纸编号和先后顺序 |
 | 主体尺寸 | 原文名＋模型実測、全高、全長、サイズ、直尺、caliper、dimensions | 成品实测优先。设定高度、外包装尺寸、比例换算与实测分列。标出含不含角、盾、翼、底座 |
 | 形状与体积 | 同版全名＋素组、背部、侧面、素組み、レビュー、真横、背面、straight build、rear view | 正、侧、背、大角度斜视。记录是全身还是局部，识别镜像和广角畸变 |
+| 边缘和孔槽 | 套件全名＋板号＋分件线、段差、ダクト、側面、裏側、recess、edge、oblique | 未贴素组的正面、斜侧、背面与内壁。区分阴影、刻线、盲孔、贯通孔和真实搭接 |
+| 盒内标记纸 | 套件全名＋开盒、贴纸原纸、付属、台紙、転写、マーキングシール、decal sheet、stencil | 核对纸张类别、版本、序号和原稿。区别原盒贴纸、另售水贴与预印件 |
+| 贴好后的图案与字形 | 同版全名＋目标部位＋机号、字体、ロゴ、貼り付け、デカール、applied markings、lettering close-up | 比对贴标图、原纸与实贴近照，复核字腔、大小写、正反、跨缝和局部边距。结合无贴素组排除注塑分色 |
 | 透明或反光 | 具体部位＋クリアパーツ、光沢、接写、自然光、clear parts、close up | 找白甲遮挡、晶束根部和顶端轮廓，观察深浅底色、受光与背光。避开后期光效或标为展示参考 |
 | 可动与替换 | 具体板号或部件名＋可動、固定、展開、収納、裏側、軸、hinge、folded、underside | 查展开、收起、正反面和拆下的接口。用照片区分刚体开合、选装件和彻底替换 |
 | 车辆等其他套件 | 型号＋轴距、轮径、底盘、履带、足回り、車幅、wheelbase、chassis、undercarriage | 日期和改型、实车与模型差异、左右悬挂与内装。切换到相应厂牌和语言，勿套用高达资料 |
@@ -49,7 +52,9 @@ python3 scripts/ganpura.py images "https://ganpura-t.com/mg-uc-luminous-crystal-
 ~~~sh
 python3 scripts/research.py plan "MG 1/100 光の結晶体" --effects --motion
 python3 scripts/research.py plan "MG 1/100 光の結晶体" --focus "C18 C19 可動アンテナ" --motion
-python3 scripts/research.py check PROJECT/docs/research.json
+python3 scripts/research.py plan "MG 1/100 グフ Ver.2.0 2054512" --focus "B5 シールド" --markings
+python3 scripts/research.py check references/example-840.json --require-review
+python3 scripts/research.py check PROJECT/docs/research.json --require-review
 ~~~
 
 `plan` 只生成草稿和建议查询。保存到新文件，勿覆盖原记录。对已有项目按修订追加并保留历史。`check` 不访问网络，也不会替你读图。记录内容如下。
@@ -63,5 +68,17 @@ python3 scripts/research.py check PROJECT/docs/research.json
 | `sources` | id、kind、url 或匿名 local_ref、locator、reviewed、covers、observation。定位精确到页、步骤、原图或视频时间。kind 包括同版官方、同版实拍、同模共用、实测、设定、作例和其他。同模共用另填 match，说明接口、流道与轮廓的依据 |
 | `changes` | part 为具体部位，refs 为来源 ID 数组。decision 写偏差及修改，check 写复核结果，uncertainty 标明估算或未知。无需改动时记录保留原设计的理由 |
 | `gaps` | 找不到的 topic、尝试过的 attempt、对结论的 impact。禁止编写并未发生的检索、观察、连接方式或测试 |
+
+## 精修与贴花字段
+
+新草稿默认含 `review`。先查明本轮是否有贴花，查明前保留 `markings: "pending"`。`--markings` 填入 `present` 和一条空白示例。已核实无贴花或只改不涉及贴花的局部时，用 `--no-markings "具体原因"` 或手动填 `none` 和 `reason`。缺少原纸、只有另一版本的水贴或看不清字样都不能据此填 `none`。
+
+参考[古夫 B5 记录](example-840.json)填写。仅查资料时不必生成精修图。建模和修订时可用等价表格。沿用旧 JSON 可在本次记录中增加以下字段，保留历史。普通 `check` 兼容旧格式，`--require-review` 会提示没有复核字段的记录。
+
+- `review.views[]` 每一行写 `part`、`camera`（机位名、视野与固定状态）、`before`、`after` 和 `cross_check`（另一视角或拆件、开合后的复查）。写可辨的差异。只有改后图就如实记缺口。
+- `review.items[]` 按主要图案或同组重复图案登记。`kind` 是纸张类型，`number` 是原编号字符串，确实未印编号时用 `null`。`owners` 是承载零件实例键数组。跨件图案列全，左右同板号分别记录实例。使用模板时把可检索字段同步到 `piece` 的 `markings`。
+- `manual / sheet / applied` 分别填 `sources` 中对应的来源 ID，`covers` 分别写“贴标图”“贴纸原纸”“贴后实拍”。前两项接受同版官方资料或同版实拍，贴后要求同版实拍。可在同一篇文章里找不同原图，标明每张图的位置。缺图保留空字段，在 `gaps` 记录尝试和影响。
+- `art / placement / check / uncertainty` 写图形与留白、位置及读向、实际复查和估计范围。`text` 用原文，可用 JSON 的 `\n` 记换行。可读文字还需填 `lettering`，至少说明能区分相近字体的特征。纯图形的 `text` 填 `null`。有字却无法辨认时保留空字符串并注明缺口。
+- 可选的 `ratios[]` 为每次对比填写 `feature`、`base`、`source`、`reference` 和 `render`。后两项各为一张图中同单位的 `[观察长度, 基准长度]`。检查器分别相除，再计算渲染相对参考的百分点差，四舍五入只用于显示。图案大小接近仍须复核轮廓、间距和字腔。
 
 退出码 0 仅代表记录齐备。1 表示资料存在缺口，能补则补，不能补就明确披露。2 表示有无效字段或引用，先修正记录。绝不能为了通过检查把同模实拍标成同版、把计划变成实际查询、把未验证标成已验证。资料整理不能替代实现与验收。

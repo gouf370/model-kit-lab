@@ -22,6 +22,21 @@ export class Raster{
     this.background=new Uint8ClampedArray(W*H*4);
   }
   render(scene,camera){
+    draw(scene,camera,this.frame,this.depth,this.background);
+    this.context.putImageData(this.frame,0,0);
+  }
+}
+
+// Same depth, lighting and decal rules as the fallback, with no DOM or automatic fit.
+export function pixels(scene,camera,width,height){
+  const n=width*height;
+  if(![width,height].every(x=>Number.isInteger(x)&&x>0)||n>16777216)throw Error('复核图尺寸无效');
+  const frame={width,height,data:new Uint8ClampedArray(n*4)};
+  draw(scene,camera,frame,new Float32Array(n),new Uint8ClampedArray(n*4));
+  return frame.data;
+}
+
+function draw(scene,camera,frame,zbuf,bg){
     scene.updateMatrixWorld();camera.updateMatrixWorld();
     const view=new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     const eye=camera.getWorldDirection(new Vector3()).negate();
@@ -29,7 +44,7 @@ export class Raster{
     const light=lights[0]||new Vector3(.4,.6,.7).normalize();
     const rim=lights[1]||new Vector3(-.6,.3,-.7).normalize();
     const half=eye.clone().add(light).normalize();
-    const {width:W,height:H,data:rgba}=this.frame,zbuf=this.depth,bg=this.background;
+    const {width:W,height:H,data:rgba}=frame;
     zbuf.fill(Infinity);rgba.fill(0);
     const opaque=[],tinted=[];
     scene.traverseVisible(m=>{if(m.isMesh)(m.material.transparent?tinted:opaque).push(m)});
@@ -94,6 +109,4 @@ export class Raster{
     }
     opaque.forEach(draw);
     if(tinted.length){bg.set(rgba);tinted.forEach(draw)}
-    this.context.putImageData(this.frame,0,0);
-  }
 }

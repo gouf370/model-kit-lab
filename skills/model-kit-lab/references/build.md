@@ -1,6 +1,6 @@
 # 三维拆解台的实现与验收
 
-先执行 [检索与证据记录](research.md)。本文件适用于新项目或原有页面的局部修订。只查证结构时，按证据回答，不需要为了查证新建网站。
+先执行[检索与证据记录](research.md)，按[模型精度、贴花和字形复核](precision.md)确定检查部位和基准图。本文件适用于新项目或原有页面的局部修订。只查证结构时，按证据回答，不需要为了查证新建网站。
 
 ## 选择起点
 
@@ -17,7 +17,7 @@ npm run build
 
 - `scaffold.py` 把 `assets/viewer/` 复制到项目，预检所有输出路径，拒绝覆盖同名文件。非万代套件使用正确的公开手册和版权方，未知则省略。脚本只有在确认官方手册域名时才自动填万代。
 - `model.json` 存公开展示信息。保留三维源码、测试和资料记录在项目中，只托管 `dist/`。模板按白名单复制静态文件。新增自制缩略图、对照渲染等，需显式加入构建流程，核对最终产物。禁止把 skill、测试资料、原图缓存、私有手册、凭据和依赖目录放入网站。
-- `npm run build` 用于开发，先跑 `verify.js` 再打包。`npm run check` 用于交付前复查，拒绝练习模型。示例仅演示建模接口，必须重写 `kit.js` 与相关分组、删除样例标记和演示文案、修正尺寸备注。禁止仅删除校验条件。`npm run offline` 生成 `artifacts/viewer.html`。若另加外部资源，检查所有需离线工作的内容已内嵌。
+- `npm run build` 用于开发，先跑 `verify.js` 再打包。`npm test` 在开发时检查模板的贴合算法与模型基本数据。`npm run check` 用于交付前复查，运行贴合测试并拒绝练习模型。示例仅演示建模接口，必须重写 `kit.js` 与相关分组、删除样例标记和演示文案、修正尺寸备注。禁止仅删除校验条件。`npm run offline` 生成 `artifacts/viewer.html`。若另加外部资源，检查所有需离线工作的内容已内嵌。
 - 暗色工作台默认提供目录、缩略图、搜索、层级拆装、视角、装备、内架、选装、动作、贴花和材质。不存在的动作与附件应隐藏。若特定机型需要复杂关节、支架、透明叠层、尺寸图、校准机位或实拍比较，按实物与用户要求增补。
 
 ## 几何与接口
@@ -32,9 +32,36 @@ npm run build
 | `api.piece(group,name,code,dir,{key,side,step,page,inside,effect,motion,visibleIn})` | 每个独立可选件一个实例。重复板号须分位置，建议显式指定稳定 key。step 与 page 继承组。page 从 1 起按 PDF 文件序数，未知用 0。板号未知留空。inside 表示内架，effect 表示可分离的特效件 |
 | `box(p,color,x,y,z,w,h,d)`、`cyl(p,color,x,y,z,r,h,axis)` | 基础件。轴取 x、y、z 或方向数组。`pipe(p,color,from,to,r)` 沿两点连线建管 |
 | `poly(p,color,x,y,z,points,depth)`、`loft(p,color,x,y,z,rows)` | 前者挤出平面轮廓，后者按高度递增排列截面。每行 `[高度,宽,深,Z偏移,X偏移,切角比例]`。另建分层装甲、开窗、槽底、轴套、喷口内壁与镜片 |
+| `panel(p,color,x,y,z,shape,depth,{bevel,curveSegments})` | 真实开孔与窄倒角。传入 XY 平面的 `THREE.Shape`，内孔放入 `shape.holes`。总厚度含两侧倒角，单侧倒角小于半厚。中段外扩会缩窄孔径，先确认剩余壁厚，检查轮廓无自交 |
 | `put(p,geometry,color,x,y,z)` | 绑定自定义几何至所属件，检查法线、顶点顺序与镜像。color 可为数值颜色、材质参数对象或 Three.js 材质。组内同一塑料件可合并网格，不得跨接缝 |
 | `facet(p,color,root,direction,length,radius,{sides,slope,taper,roll})` | 一根带平面斜切顶的棱柱。按局部观察决定根部、方向、截面、长短和间隙。大规模晶束按物理件合批，禁止每根晶柱都挂进目录 |
 | `ink(p,1)`、`ink(p,2)` | 分别是说明书贴纸层和有证据的作例加贴层。父件转动时随动。plain、guide、photo 三种显示范围逐一检查 |
+
+### 图案与承载件
+
+从 `./markings.js` 导入 `projectArt`。用每片塑件在未变换时的局部坐标放置投影器。图稿用 `THREE.Shape` 或数组，坐标为 0 至 1，原点在左下，向右为 +X，向上为 +Y。文字须先按原纸确认笔画和字腔。以下为练习图案，真实套件请重画。
+
+~~~js
+// T、piece、panel 来自 build(api)。group 为已建立的装配组。
+const p = piece(group, '练习面板', 'X1', [0, 0, 1], {
+  key: 'panel-left',
+  markings: [{ number: '01', kind: '转印贴', text: '0', layer: 1 }]
+})
+const outline = new T.Shape().moveTo(-1, -1).lineTo(1, -1)
+  .lineTo(1, 1).lineTo(-1, 1).closePath()
+const shell = panel(p, 0x245083, 0, 0, 0, outline, 0.16, { bevel: 0.015 })
+const digit = new T.Shape().absellipse(0.5, 0.5, 0.34, 0.46, 0, 2 * Math.PI, false)
+digit.holes.push(new T.Path().absellipse(0.5, 0.5, 0.17, 0.39, 0, 2 * Math.PI, true))
+projectArt(p, shell, digit, {
+  center: [0, 0, 0.08], size: [0.8, 0.8, 0.04],
+  angles: [0, 0, 0], layer: 1, color: 0xf4f4ef, curveSegments: 20
+})
+~~~
+
+- `size` 是宽、高、投影深度，使用模型单位。`angles` 为零时从 +Z 朝 −Z 投影，三个欧拉角用弧度。`projectArt` 先三角化包含孔的图稿，再按目标面裁切，插值位置与法线。只保留朝向投影器的三角形。每次指定一个本体网格，不可选择贴花网格或相邻件。目标面需有一致的绕序和有效法线。
+- 投影器不会自动判断同一网格中相互遮挡的多层外壳。用足以覆盖折面且不及后壁的窄深度，必要时分区或拆出受贴面。跨零件在装配态共享对齐基准，换算到每一件的局部空间后分别调用。空投影会报错。`offset` 默认为 0，确需错开时沿投影器局部 +Z 微调并从侧面检查。大幅环绕曲面用分段或展开 UV。
+- `piece` 的 `markings` 是可选数组，保留原编号字符串、类型、正文和所属层。例中可搜“转印 01”“贴花 01”。带类别时填写完整原编号，保留前导零和带圈假名，避免把 1 与 10 混为一项。文字可搜片段。`layer: 1` 为说明书，`2` 为有依据的附加层。不要把未经确认的字样填入搜索。零件名、板号检索保持有效。
+- `npm test` 以人工构造的折面、开孔、薄壳、负缩放和跨缝试片检查投影、字腔、图案朝向、图层、随动与复位。还要核对当前模型自身的实际字形、色块、笔画和背面。
 
 ### 机构、替换和分离
 
@@ -44,9 +71,25 @@ npm run build
 
 ### 表面和效果
 
-- 先核实素组白甲和骨架色。用 `finish.js` 区别漆面、金属、箔贴、镜片和透明件。前后对照时固定材质和灯位。复杂贴花可在 `markings.js` 中用 `project(piece,mesh,center,size,angles,color,layer)` 投影到单个目标面，尺寸取模型单位，角度取弧度。检查镂空、断笔、反字、背部误投和深度闪烁。细字不可辨时用 `warning` 近似并说明。旧工程若使用图纸单位，检查原偏移和缩放。
+- 先核实素组白甲和骨架色。用 `finish.js` 区别漆面、金属、箔贴、镜片和透明件。前后对照时固定材质和灯位。旧接口 `project(piece,mesh,center,size,angles,color,layer)` 仅裁出矩形区域，中心取零件局部坐标、角度取世界坐标。带镂空的字样与徽记用 `projectArt`。只有不可辨的极小警示正文才用 `warning` 示意并说明。旧工程若使用图纸单位，检查原偏移和缩放。
 - 晶体按护板开窗和留白分簇。对每簇记下根部区域、局部坐标的长轴与扇形散布、端部长度、厚度及反光宽面。有纹理时复用确定性的采样顺序。先检查无辉光几何，再分开检查透底、厚处叠色、镜面高光与边缘反射。出现三角碎斑先查非共面顶点及法线，别一味加亮。
 - 模板在 WebGL 2 下用 Three.js 环境反射和可调光照。无 WebGL 2 时 `raster.js` 对正交投影逐像素测深，先画不透明面，再叠加最近透明面。适合查结构、遮挡与点选，未模拟多层折射。高密度透明套件按需求扩展多层深度和透射，避免把单一透明度当作实物光学还原。
+
+## 固定机位复拍
+
+从[相机示例](cameras.json)复制一份到项目，命名为 `cameras.json`。示例仅适配练习件。正式项目先改成目标分组及实际机位。从生成的项目根目录运行。
+
+~~~sh
+npm run proof -- cameras.json before
+# 修改网格或图案，保留第一组配置和输出
+npm run proof -- cameras.json after before
+~~~
+
+每次写入 `artifacts/proofs/本轮名称/`，包括透明 PNG 和规范化的 `cameras.json`。末尾指定基准名称时，会检查配置与基准一致、基准图是否存在。同名目录不覆盖。若要调整机位，用一对新名称重拍。脚本不会自动执行另一版本的代码或证明图像变好。
+
+- 每行的 `name` 是唯一文件名，`target` 是世界坐标画心，`span` 是垂直方向正交视野的模型长度，`pixels` 为像素宽高，`angle` 为偏航和仰角，`light` 为主光方位。角度均为弧度。按模板尺度取景，不自动缩放。变换后的部件局部机位须先转换到当前世界坐标。旧项目用已有渲染器实现同等锁定。
+- 可指定 `focus` 组键、`solo` 单件键、`decals`、`spread`、`motion`、`variants`、`wire` 和 `metal`。拆解与动作使用 0 至 1，`motion` 和 `variants` 按组键填写。例中 `bare` 与 `face` 同机位切换贴花，`angle` 换斜视查看附加层，`rim` 核对实体边缘，`motion` 检查半开。
+- 这是和模板软件回退共用的光栅器。两版分别查看有变化的轮廓、留白、孔壁和字腔，再转至 WebGL 或目标渲染器复核实际材质与反光。像素相同仅表示这个配置的结果一致。
 
 ## 交付前逐项验证
 

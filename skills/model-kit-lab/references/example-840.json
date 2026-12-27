@@ -1,0 +1,136 @@
+{
+  "kit": "MG 1/100 MS-07B グフ Ver.2.0 · 品番 2054512",
+  "scope": "detail",
+  "focus": "B5 盾面、观察口与转印贴 A",
+  "motion": false,
+  "effects": false,
+  "mode": "online",
+  "reason": "",
+  "note": "节选自 840 项目的实际记录，仅演示一次局部复核。保留原项目的机位单位，其他模型重新取证。",
+  "searches": [
+    {
+      "purpose": "版本",
+      "channel": "万代说明书库",
+      "query": "2054512",
+      "result": "对应说明书 840，MG 1/100 グフ Ver.2.0。排除旧 MG、其他比例和特装型。"
+    },
+    {
+      "purpose": "实拍",
+      "channel": "ガンダムブログ站内检索",
+      "query": "MG グフ Ver.2.0",
+      "result": "分开查看素组的盾牌正反面和开盒文章中的两张附属标记纸。另核对 Dalong 同版贴标后的盾牌。"
+    },
+    {
+      "purpose": "专题",
+      "channel": "Yahoo! JAPAN",
+      "query": "MG グフ Ver.2.0 付属 ガンダムデカール マーキングシール シールド ロゴ 文字",
+      "result": "回到同版套件附属转印纸核对大字和黄色图案。排除另售水贴和改造作例。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "kit",
+      "kind": "同版官方",
+      "url": "https://manual.bandai-hobby.net/menus/detail/840",
+      "locator": "产品标题与商品编号",
+      "reviewed": true,
+      "covers": ["版本"],
+      "observation": "编号 840 对应 2009 年的 MG 1/100 グフ Ver.2.0，品番为 2054512。"
+    },
+    {
+      "id": "plan",
+      "kind": "同版官方",
+      "url": "https://manual.bandai-hobby.net/pdf/840.pdf#page=10",
+      "locator": "步骤 12 的盾牌装配及 PDF 文件页 10 右半、印刷页 19 的贴标建议",
+      "reviewed": true,
+      "covers": ["装配", "贴标图"],
+      "observation": "B5 位于浅蓝色盾底上。A 是中央图案，B、C 环绕观察口。带圈假名和拉丁字母对应不同标记纸。"
+    },
+    {
+      "id": "front",
+      "kind": "同版实拍",
+      "url": "https://gundamsblog.net/wp-content/uploads/2026/07/mg_gouf_ver2_0087.jpg",
+      "locator": "同版素组 0087，横放的盾面",
+      "reviewed": true,
+      "covers": ["局部"],
+      "observation": "空白盾面可见观察口台阶、上部横折线、中央折脊和向下收窄的外框。"
+    },
+    {
+      "id": "back",
+      "kind": "同版实拍",
+      "url": "https://gundamsblog.net/wp-content/uploads/2026/07/mg_gouf_ver2_0088.jpg",
+      "locator": "同版素组 0088，盾牌背面",
+      "reviewed": true,
+      "covers": ["另一角度"],
+      "observation": "观察口前后贯通，灰色框架有开窗和夹具。"
+    },
+    {
+      "id": "paper",
+      "kind": "同版实拍",
+      "url": "https://gundamsblog.net/wp-content/uploads/2026/07/mg_gouf_ver2_package_029.jpg",
+      "locator": "同版开盒图 029，右侧转印纸左上角 A",
+      "reviewed": true,
+      "covers": ["贴纸原纸"],
+      "observation": "两排白色大写字与黄色徽记。原图 1200 × 483，ZEON 宽约 117 像素，徽记约 87 至 88 像素，上排字约 102 像素。"
+    },
+    {
+      "id": "installed",
+      "kind": "同版实拍",
+      "url": "https://www.dalong.net/reviews/mg/m120/p/m120_21.jpg",
+      "locator": "Dalong m120 第 21 图，盾牌装在机体左臂",
+      "reviewed": true,
+      "covers": ["贴后实拍", "局部", "另一角度"],
+      "observation": "图案在横折线下方，白字与徽记分居上下，跨过中央折脊，镂空露出蓝色盾面。"
+    }
+  ],
+  "changes": [
+    {
+      "part": "C14、C15、B5 和 A10",
+      "refs": ["kit", "plan", "front", "back"],
+      "decision": "重做观察口内圈、止口和贯通孔，收紧盾面折边，修改背面框架开窗。",
+      "check": "同一局部机位查看空白盾面和孔口，再看盾背与分解状态。确认孔贯通，外圈与内缘分层。",
+      "uncertainty": "局部壁厚与止口深度均由照片估计。"
+    },
+    {
+      "part": "B5 转印贴 A",
+      "refs": ["plan", "paper", "installed", "front"],
+      "decision": "把上排短线、等粗凸字与旧环形图案换成两排独立字形和带镂空的徽记，按盾面折线切分。",
+      "check": "同机位正视识别出上排 14 个字母、下排 4 个字母和徽记 4 处封闭留白。检查斜面、隐藏标记和抬臂后的方向。",
+      "uncertainty": "主字按照片手绘。未取得原厂矢量稿和字体，小警示正文只按分组示意。"
+    }
+  ],
+  "review": {
+    "markings": "present",
+    "reason": "",
+    "views": [
+      {
+        "part": "B5",
+        "camera": "sign，沿盾面局部正轴正交观察，中心 [0, -1.24, 0]，长边视野 2.94 个原项目单位。两版均为 1469 × 1538 像素，使用相同材质模式和光位。",
+        "before": "上排用线段占位，ZEON 等粗凸起，黄色图案中心为双线。",
+        "after": "重画衬线、粗细和字腔，徽记的中尖、翼尖、下弦与箭尾连续，蓝底从四处镂空透出。",
+        "cross_check": "斜视 fold 检查折脊两侧，bezel 检查观察口。另用三维导出件正视复核字形、反光和比例。"
+      }
+    ],
+    "items": [
+      {
+        "number": "A",
+        "kind": "转印贴",
+        "owners": ["shield-b5"],
+        "manual": "plan",
+        "sheet": "paper",
+        "applied": "installed",
+        "art": "白字、黄色徽记。中尖对准折脊，四处封闭留白露出底色，下端有分开的弧线与箭尾。",
+        "text": "PRINCIPALITY OF\nZEON",
+        "lettering": "大写衬线体。上排保留词距，下排 Z 端部带衬线，E 有中横，O 两侧粗，N 斜笔粗。",
+        "placement": "外侧正读，位于盾面上部横折线下方。对齐中轴后按左右斜面裁切，归属 B5。",
+        "check": "同机位确认字腔、笔画和留白。无贴纸层只剩塑料结构，说明书层可见图案，实拍层保留主图。斜看、屈肘和选中 B5 后仍可辨认。",
+        "uncertainty": "上排在原图仅约 8 像素高。取色阈值与透视影响测宽，未核实原厂字库。",
+        "ratios": [
+          {"feature": "徽记宽", "base": "ZEON 宽", "source": "paper", "reference": [87, 117], "render": [748, 998]},
+          {"feature": "上排字宽", "base": "ZEON 宽", "source": "paper", "reference": [102, 117], "render": [892, 998]}
+        ]
+      }
+    ]
+  },
+  "gaps": []
+}

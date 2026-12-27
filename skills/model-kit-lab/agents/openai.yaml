@@ -1,7 +1,7 @@
 interface:
   display_name: 模型说明书 · 3D 拆解台
-  short_description: 联网查找同版说明书和实拍，建立可逐件拆装的三维模型
-  default_prompt: 用 $model-kit-lab 制作或更新这款模型的 3D 拆解台。请主动上网搜索原厂说明书、同版素组多角度实拍和尺寸资料，核实板件与机构，按实拍修正模型并验证后交付。
+  short_description: 对照说明书与实拍精修结构、贴纸和字形，建立可拆装的三维模型
+  default_prompt: 用 $model-kit-lab 制作或更新这款模型的 3D 拆解台。请主动上网搜索原厂说明书、同版素组多角度实拍和尺寸资料，核实板件与机构，精修棱边、孔槽和曲面。涉及贴花时核对随盒原纸、说明书与贴后实拍，还原图案和字形。提交同机位对照和复核结果。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

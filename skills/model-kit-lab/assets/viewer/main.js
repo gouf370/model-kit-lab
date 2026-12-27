@@ -1,5 +1,6 @@
 import meta from './model.json' with {type:'json'};
 import {build} from './kit.js';
+import {markNames,markingMatches} from './markings.js';
 import {createKit,defaultState,currentPose,views,reveal,variantOf} from './rig.js';
 import {stage,thumbnail} from './stage.js';
 
@@ -48,7 +49,7 @@ function title(){
   }
   $('inspection').hidden=!p;
   if(p){
-    setText('identity',[k.code,p.name].filter(Boolean).join(' · '));
+    setText('identity',[k.code,p.name,...markNames(p)].filter(Boolean).join(' · '));
     $('identity').title=$('identity').textContent;
     setText('remove',s.hidden.has(k.key)?'装回':'拆下');
     setText('solo',s.solo?'返回组':'单件');
@@ -79,11 +80,11 @@ function title(){
   $('view').value=s.camera;
 }
 function catalog(){
-  const list=$('catalog'),scroll=list.scrollTop,search=norm($('query').value);
+  const list=$('catalog'),scroll=list.scrollTop,raw=$('query').value,search=norm(raw);
   list.replaceChildren();
   for(const g of kit.groups){
     const d=g.userData,groupMatch=norm(d.name+' '+(d.en||'')).includes(search);
-    const rows=g.children.filter(p=>groupMatch||norm(p.name+' '+p.userData.code+' '+p.userData.key).includes(search));
+    const rows=g.children.filter(p=>groupMatch||norm(p.name+' '+p.userData.code+' '+p.userData.key).includes(search)||markingMatches(p,raw));
     if(!rows.length)continue;
     const b=put(list,'button','group','');b.dataset.group=d.key;
     b.setAttribute('aria-pressed',String(s.focus===d.key));
@@ -97,7 +98,8 @@ function catalog(){
       row.dataset.part=k.key;
       row.setAttribute('aria-pressed',String(s.selected===k.key));
       put(row,'span','unit',k.code||'—');put(row,'strong','',p.name);
-      row.title=[k.code,p.name,k.side,k.step].filter(Boolean).join(' · ');
+      row.title=[k.code,p.name,k.side,k.step,...markNames(p)].filter(Boolean).join(' · ');
+      if(k.markings?.length)row.setAttribute('aria-label',row.title);
       if(s.hidden.has(k.key))put(row,'span','unit','已拆');
       else if(k.visibleIn&&k.visibleIn!==variantOf(g,s))put(row,'span','unit','选装');
     }
@@ -169,7 +171,9 @@ function readLink(){
   s.gear=get('gear')!=='0'||!!group()?.userData.gear;
   s.spread=number('explode',0,100)/100;
   s.clarity=number('clarity',0,100,50)/100;
-  s.light=number('lamp',-180,180,32)*Math.PI/180;
+  // Leave the initial and reset light identical when no deep link overrides it.
+  const lamp=get('lamp');
+  if(lamp!==null&&lamp!==''&&Number.isFinite(+lamp))s.light=number('lamp',-180,180)*Math.PI/180;
   if(group()?.userData.variants&&Object.hasOwn(group().userData.variants,get('variant')))s.variants[s.focus]=get('variant');
   if(get('part')){
     const candidates=kit.parts.filter(p=>(!s.focus||p.userData.group===s.focus)&&

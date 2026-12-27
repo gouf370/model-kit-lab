@@ -26,6 +26,7 @@ for(const p of kit.parts){
   }
   if(d.visibleIn)assert.ok(Object.hasOwn(p.parent.userData.variants||{open:'',closed:''},d.visibleIn),'未知选装件 '+d.key);
   let count=0;
+  const layers=new Set();
   p.traverse(m=>{
     if(!m.isMesh)return;
     assert.equal(m.userData.key,d.key,'网格和零件关联不一致');
@@ -37,9 +38,27 @@ for(const p of kit.parts){
     const n=(geom.index?.count||a.position.count)/3;
     assert.ok(Number.isInteger(n)&&n>0,'三角面不完整 '+d.key);
     if(!m.userData.layer)count++;
+    else layers.add(m.userData.layer);
     faces+=n;meshes++;
   });
   assert.ok(count,'缺少本体 '+d.key);
+  if(d.markings!==undefined){
+    assert.ok(Array.isArray(d.markings),'贴花索引需为数组 '+d.key);
+    for(const mark of d.markings){
+      assert.ok(mark&&[mark.number,mark.text].some(x=>typeof x==='string'&&x.trim()),'缺少贴花编号或字样 '+d.key);
+      for(const k of ['number','kind','text'])if(mark[k]!==undefined)assert.equal(typeof mark[k],'string','贴花字段需保留原字串 '+d.key);
+      assert.ok(layers.has(mark.layer??1),'贴花索引没有对应的可见层 '+d.key);
+    }
+  }
+}
+for(const decals of ['plain','guide','photo']){
+  currentPose(kit,{...defaultState(),decals});
+  for(const part of kit.parts)part.traverse(m=>{
+    if(!m.isMesh)return;
+    const layer=m.userData.layer;
+    const expected=layer===0||(layer===1?decals!=='plain':decals==='photo');
+    assert.equal(m.visible,expected,'贴花显隐错误 '+part.userData.key+' '+decals);
+  });
 }
 const s=defaultState();
 currentPose(kit,s);
