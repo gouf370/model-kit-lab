@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d171f">
+<title>%%NAME%% · 3D 拆解台</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./lab.css">
+<script src="./lab.js" defer></script>
+</head>
+<body>
+<header>
+  <button id="toggle" aria-expanded="true" aria-controls="drawer">目录</button>
+  <div class="label"><b>%%NAME%%</b><small id="spec"></small></div>
+  <button id="reset" title="整机复位 R">复位</button>
+  <button id="fullscreen">全屏</button>
+</header>
+<main>
+  <aside id="drawer">
+    <div class="title"><b>零件目录</b><small id="count"></small></div>
+    <input id="query" type="search" placeholder="搜索名称或板号" aria-label="搜索名称或板号">
+    <div id="catalog"></div>
+    <div id="note"></div>
+  </aside>
+  <section class="work" aria-label="三维工作台">
+    <nav>
+      <select id="view" aria-label="视角">
+        <option value="" disabled>特写</option><option value="oblique">斜视</option><option value="front">正面</option><option value="side">左侧</option>
+        <option value="right">右侧</option><option value="rear">背面</option><option value="top">俯视</option><option value="bottom">底面</option>
+      </select>
+      <button id="fit" title="适应窗口 0">适应</button>
+      <button id="wire" aria-pressed="false">线框</button>
+      <button id="inside" aria-pressed="false">内架</button>
+      <button id="gear" aria-pressed="true">装备</button>
+      <button id="finish" aria-expanded="false" aria-controls="surface">材质</button>
+    </nav>
+    <div id="surface" hidden>
+      <label>贴花<select id="decals"><option value="plain">素体</option><option value="guide" selected>说明书</option><option value="photo">含作例</option></select></label>
+      <label id="fxlabel">特效<select id="effects"><option value="mount">安装</option><option value="spread">分离</option><option value="off">隐藏</option></select></label>
+      <label>灯位<input id="lamp" type="range" min="-180" max="180" step="1" value="32" aria-label="灯位"></label>
+      <label id="metallabel">金属<input id="metal" type="range" min="0" max="200" value="100" aria-label="金属感"></label>
+      <label id="clearlab">通透<input id="clarity" type="range" value="50" aria-label="通透感"></label>
+    </div>
+    <div class="bar">
+      <button id="back" hidden>返回</button>
+      <b id="subject">整机</b>
+      <a id="manual" hidden target="_blank" rel="noopener noreferrer"></a>
+      <small id="engine"></small>
+    </div>
+    <div id="scene" aria-label="拖动旋转，滚轮或双指缩放，右键平移">
+      <span id="empty" hidden>当前没有可见件，请装回或复位</span>
+    </div>
+    <section class="controls" aria-label="模型控制">
+      <div class="line" id="mechanism" hidden>
+        <select id="variant" aria-label="选装方式"></select>
+        <label id="movement"><span id="from"></span><input type="range" id="motion" value="0" aria-label="开合程度"><span id="to"></span><output for="motion" id="degree">0%</output></label>
+      </div>
+      <div class="line" id="inspection" hidden>
+        <span id="identity"></span>
+        <button id="solo">单件</button>
+        <button id="remove">拆下</button>
+        <button id="cancel" aria-label="取消选择">×</button>
+      </div>
+      <div class="line spread"><span>拆解程度</span><input type="range" id="spread" value="0" aria-label="拆解程度"><output for="spread" id="amount">0%</output>
+        <button id="restore" hidden>全部装回</button></div>
+    </section>
+  </section>
+</main>
+<footer>
+  <small id="tip">拖动旋转　滚轮或双指缩放　双击单件</small>
+  <div id="legal"><div>说明书版权归%%OWNER%%所有，如有侵权请联系本站删除。</div><div>模型样例仅供参考，非精准 CAD 建模结果，不可直接用于 3D 打印。</div></div>
+</footer>
+<noscript>查看三维模型需要启用 JavaScript。</noscript>
+</body>
+</html>

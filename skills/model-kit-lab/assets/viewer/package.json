@@ -1,0 +1,15 @@
+{
+  "name": "model-kit-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node verify.js",
+    "build": "npm run verify && node build.mjs",
+    "check": "node verify.js --release && node build.mjs",
+    "offline": "npm run build && node build.mjs --offline"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.25.10"
+  }
+}

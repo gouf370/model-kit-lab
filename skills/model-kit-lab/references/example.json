@@ -1,0 +1,156 @@
+{
+  "kit": "MG 1/100 ガンダムベース限定 ユニコーンガンダム（光の結晶体） · 2611092",
+  "scope": "full",
+  "focus": "",
+  "motion": true,
+  "effects": true,
+  "mode": "online",
+  "reason": "",
+  "note": "来自 4491 项目记录与本次重新执行的站内查询。图例只示范如何写记录。新项目请重新查证。",
+  "searches": [
+    {
+      "purpose": "版本",
+      "channel": "万代说明书公开目录",
+      "query": "2611092",
+      "result": "查回 MG 1/100，说明书库编号 4491。产品页品番、限定名和封面与项目一致。"
+    },
+    {
+      "purpose": "实拍",
+      "channel": "ガンプラ父ちゃん站内检索",
+      "query": "光の結晶体",
+      "result": "同页有 MG 和 HGUC 两个评测。选 MG，排除 HGUC。名下 49 个正文图片链接包含过程照，只有看过的原图参与核对。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "A",
+      "kind": "同版官方",
+      "url": "https://manual.bandai-hobby.net/menus/detail/4491",
+      "locator": "产品标题、品番、发售日期",
+      "reviewed": true,
+      "covers": [
+        "版本"
+      ],
+      "observation": "MG 1/100，商品号 2611092，2022 年 8 月 22 日发售。"
+    },
+    {
+      "id": "B",
+      "kind": "同版官方",
+      "url": "https://manual.bandai-hobby.net/pdf/4491.pdf#page=4",
+      "locator": "PDF 文件页 2 的流道 C，文件页 4 右上，印刷页 7 的步骤 2-5",
+      "reviewed": true,
+      "covers": [
+        "装配",
+        "接口",
+        "展开"
+      ],
+      "observation": "C17 标为不使用，R1-5 与 C18、C19 二选一。右侧 C18 带销，左侧 C19 带孔。"
+    },
+    {
+      "id": "C",
+      "kind": "同版实拍",
+      "url": "https://ganpura-t.com/mg-uc-luminous-crystal-body/",
+      "locator": "原文图 0V7A4843A、0V7A4845A、0V7A4851A，依次为正面全身、左侧全身和背面上身",
+      "reviewed": true,
+      "covers": [
+        "正面",
+        "侧面",
+        "背面",
+        "另一角度"
+      ],
+      "observation": "侧面能辨认腕部两条晶脊与中央白甲。背包中间结晶呈 V 形，喷口有可见外环。"
+    },
+    {
+      "id": "D",
+      "kind": "同版实拍",
+      "url": "https://ganpura-t.com/wp-content/uploads/2022/12/0V7A4850A.jpg",
+      "locator": "机体左肩和左前臂，共用一张斜前方照片",
+      "reviewed": true,
+      "covers": [
+        "局部",
+        "生长方向",
+        "疏密",
+        "透光",
+        "高光"
+      ],
+      "observation": "肩顶长束向外上方倾斜，边端短束接近水平。薄层可见白甲，腕部相交的晶带较深，宽面有条状亮斑。"
+    },
+    {
+      "id": "E",
+      "kind": "同版实拍",
+      "url": "https://ganpura-t.com/wp-content/uploads/2022/12/0V7A4854A.jpg",
+      "locator": "正面头部，金色 V 形天线",
+      "reviewed": true,
+      "covers": [
+        "局部",
+        "展开"
+      ],
+      "observation": "展开后金色面向前，绿色纹在机体左侧。照片不能单独确定闭合角度。"
+    },
+    {
+      "id": "F",
+      "kind": "同模共用",
+      "url": "https://www.dalong.net/reviews/mg/mg102/p/mg102_029.jpg",
+      "locator": "右半贴箔的可动天线，左半固定角不入模",
+      "reviewed": true,
+      "covers": [
+        "收起"
+      ],
+      "observation": "合拢后外面为前倾白色棱角，内缘有一条薄箔边。",
+      "match": "交叉核对 4491 步骤 2-5 与同模评测图 27、28、107 的根部轮廓、19 号轴孔和上下轴节。仅用于共用天线。"
+    },
+    {
+      "id": "G",
+      "kind": "设定",
+      "url": "https://www.nagoyatv.com/gundam-unicorn/ms_mecha/ms_mecha-civilian/entry-5921.html",
+      "locator": "毁灭模式全高 21.7 m",
+      "reviewed": true,
+      "covers": [
+        "尺寸"
+      ],
+      "observation": "按 1/100 换算为 217 mm。此处只作为比例起点，不能证明成品头顶高。"
+    }
+  ],
+  "changes": [
+    {
+      "part": "整机比例与摆姿",
+      "refs": [
+        "A",
+        "B",
+        "C",
+        "G"
+      ],
+      "decision": "用头顶到脚底 217 mm 作为估算尺度，先对齐肩、髋、膝和踝，再确定肘角、背包和后裙深度。",
+      "check": "用相同侧面裁切复核。初版与修订版轮廓交并比分别为 0.7077 和 0.8407。",
+      "uncertainty": "相机和姿势也有调整。数值只描述该照片的投影重合。"
+    },
+    {
+      "part": "左肩与左前臂",
+      "refs": [
+        "C",
+        "D"
+      ],
+      "decision": "按开窗划分根部，分长短束，校正宽切面共面性，减少覆盖白甲的均匀晶墙。",
+      "check": "固定相机转灯复核高光。肩部青绿面积由 47.0% 调到 44.6%，同窗实拍 42.9%。",
+      "uncertainty": "前臂仍高于该实拍 6.5 个百分点，透明塑料光学参数为近似。"
+    },
+    {
+      "part": "C18 / C19",
+      "refs": [
+        "B",
+        "E",
+        "F"
+      ],
+      "decision": "将正面摆动的两枚金角改成绕额前斜轴转入的两片刚性叶片。贴纸和绿色短纹跟随转入内侧。",
+      "check": "本项目按 1% 采样共 101 个位置，303 项指定表面未发现横向相交。另核对正、侧、背及轴座。",
+      "uncertainty": "轴倾角、根部凹槽和缝宽据同模照片估计。缺少本版闭合时的实测尺寸。"
+    }
+  ],
+  "gaps": [
+    {
+      "topic": "同版天线闭合的实测角度",
+      "attempt": "查 4491 头部图、同版素组和官方制作报告，补看同模闭合图与转轴特写。",
+      "impact": "可判断白色单角朝前，未核实该盒实物的精确前倾角及缝宽。"
+    }
+  ]
+}
